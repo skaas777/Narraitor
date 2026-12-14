@@ -322,7 +322,7 @@ describe('World Persistence Infrastructure', () => {
       backing.set('test-key', { test: 'data' });
 
       const mockStore = createMockStore();
-      let transaction!: ReturnType<typeof setupMockTransaction>;
+      const transaction = setupMockTransaction(mockDBInstance, mockStore);
       mockStore.put.mockImplementation((record: { id: string; value: unknown }) => {
         backing.set(record.id, record.value);
         const req = createMockRequest();
@@ -338,7 +338,6 @@ describe('World Persistence Infrastructure', () => {
         triggerSuccess(req, val !== undefined ? { value: val } : undefined);
         return req;
       });
-      transaction = setupMockTransaction(mockDBInstance, mockStore);
 
       const adapter = new IndexedDBAdapter();
       expect(adapter.isInitialized).toBe(false);
