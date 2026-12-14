@@ -63,15 +63,13 @@ test('Character creation wizard tour snapshots (steps 0-4)', async ({
   // The create page now lands directly on the wizard's Basic Info step —
   // QuickStart was removed for 1.0 (#1455), so there's no "Create Custom
   // Character" gate to click through.
-  const basicInfoName = page.locator(
-    'input[placeholder*="Enter character name"]'
-  );
+  const basicInfoName = page.locator('#character-name');
   await expect(basicInfoName).toBeVisible({ timeout: 15000 });
   await waitForContentStable(page);
 
   const wizardNext = page
     .locator('.component-wizard-container')
-    .getByRole('button', { name: 'Next' });
+    .getByRole('button', { name: '下一步' });
 
   for (const stepIndex of steps) {
     // Stop tour before moving wizard to avoid overlay interception
@@ -79,9 +77,7 @@ test('Character creation wizard tour snapshots (steps 0-4)', async ({
 
     if (stepIndex === 1) {
       // Step 0 (Basic Info) -> Step 1 (Attributes): name is required
-      const nameInput = page.locator(
-        'input[placeholder*="Enter character name"]'
-      );
+      const nameInput = page.locator('#character-name');
       await expect(nameInput).toBeVisible({ timeout: 15000 });
       await nameInput.fill('Test Character');
       await wizardNext.click();
@@ -115,7 +111,7 @@ test('Character creation wizard tour snapshots (steps 0-4)', async ({
           const text =
             document.querySelector('.component-attributes-step')?.textContent ||
             '';
-          const match = text.match(/Total:\s*(\d+)/);
+          const match = text.match(/总计[：:]\s*(\d+)/);
           return match ? Number(match[1]) : 0;
         })();
 
@@ -137,9 +133,7 @@ test('Character creation wizard tour snapshots (steps 0-4)', async ({
     } else if (stepIndex === 3) {
       // Step 2 (Skills) -> Step 3 (Background)
       // Skill selection is required (at least 2 and points allocated)
-      const skillToggles = page.locator(
-        'button:has-text("Excluded"), button:has-text("Not Selected")'
-      );
+      const skillToggles = page.locator('button:has-text("未选择")');
       let togglesClicked = 0;
       while (togglesClicked < 2) {
         const availableToggle = skillToggles.first();
@@ -149,7 +143,7 @@ test('Character creation wizard tour snapshots (steps 0-4)', async ({
         togglesClicked += 1;
         await waitForContentStable(page);
       }
-      await expect(page.getByText('Selected: 2')).toBeVisible();
+      await expect(page.getByText(/已选：\s*2/)).toBeVisible();
 
       // Increase each selected skill to its maximum level to satisfy the pool
       const skillSliders = page.locator(
@@ -181,10 +175,8 @@ test('Character creation wizard tour snapshots (steps 0-4)', async ({
     } else if (stepIndex === 4) {
       // Step 3 (Background) -> Step 4 (Portrait)
       // Background history (50+) and personality (20+) are required
-      const historyTextarea = page.locator('textarea[placeholder*="history"]');
-      const personalityTextarea = page.locator(
-        'textarea[placeholder*="personality"]'
-      );
+      const historyTextarea = page.locator('#character-history');
+      const personalityTextarea = page.locator('#character-personality');
       await expect(historyTextarea).toBeVisible({ timeout: 15000 });
       await historyTextarea.fill(
         'This is a long history of the test character. They grew up in the neon streets of the cyberpunk city, learning how to survive by their wits and quick reflexes.'

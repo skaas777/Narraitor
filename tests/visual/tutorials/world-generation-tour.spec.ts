@@ -21,7 +21,7 @@ test('World generation tour snapshots (steps 0-3)', async ({ page }) => {
     firstPlay: { completed: true, skipped: true },
   });
 
-  const generateButton = page.getByRole('button', { name: 'Generate World' });
+  const generateButton = page.getByRole('button', { name: '生成世界', exact: true });
   await expect(generateButton).toBeVisible({ timeout: 15000 });
   await generateButton.click();
   await waitForContentStable(page);
