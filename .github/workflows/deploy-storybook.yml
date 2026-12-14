@@ -3,6 +3,9 @@ name: Deploy Storybook to GitHub Pages
 on:
   push:
     branches: [ develop ]
+  # Manual publish. Pick the branch in "Use workflow from": develop or main
+  # deploys, any other ref builds only (the deploy job's `if` skips).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -43,14 +46,26 @@ jobs:
 
     - run: npm ci
     - run: npm run build-storybook
-    
+
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v3
       with:
         path: ./storybook-static
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    # Publish only from a long-lived branch. Pushes deploy from develop as
+    # before; a maintainer may also dispatch a publish from develop (the
+    # original Pages branch) or main (this fork's default and integration
+    # branch). A dispatch from a PR head or feature branch stops after the
+    # build job — this guard is what keeps those refs from publishing.
+    #
+    # Note: the github-pages environment defaults to allowing only the
+    # default branch, so a develop deployment needs its deployment branch
+    # policy widened to include develop; main works without that change.
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/develop') ||
+      (github.event_name == 'workflow_dispatch' &&
+       (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'))
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -321,41 +321,17 @@ jobs:
       # the origin has to be declared. This artifact is only ever compiled and
       # thrown away, never served, so the value itself doesn't matter — the real
       # deployment gets NEXT_PUBLIC_SITE_URL from its platform config.
+      #
+      # `npm run build` already includes `build-storybook` (see package.json),
+      # so this step is also the Storybook build gate. The former standalone
+      # "Storybook Build" job compiled the same output a second time on every
+      # run and duplicated the PR preview / Pages deploy builds as well; the
+      # dedicated storybook-preview.yml and deploy-storybook.yml workflows own
+      # the artifact and publish halves.
       - name: Build application
         env:
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
         run: npm run build
-
-  storybook:
-    name: Storybook Build
-    runs-on: ubuntu-latest
-    needs: [setup, type-check, lint]
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Restore node_modules cache
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-modules-
-
-      - name: Cache Storybook build
-        uses: actions/cache@v4
-        with:
-          path: |
-            node_modules/.cache/storybook
-          key: ${{ runner.os }}-storybook-${{ hashFiles('**/*.stories.tsx', '**/*.stories.ts', '.storybook/**/*') }}
-          restore-keys: |
-            ${{ runner.os }}-storybook-
-
-      - name: Build Storybook
-        run: npm run build-storybook
 
   e2e:
     name: Visual Regression
