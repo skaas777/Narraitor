@@ -85,6 +85,20 @@ const resetStores = () => {
   });
 };
 
+const seedPriorSession = (worldId: string, characterId: string): void => {
+  useSessionStore.setState({
+    savedSessions: {
+      [`session-${worldId}-${characterId}-previous`]: {
+        id: `session-${worldId}-${characterId}-previous`,
+        worldId,
+        characterId,
+        lastPlayed: '2026-01-01T00:00:00.000Z',
+        narrativeCount: 3,
+      },
+    },
+  });
+};
+
 describe('session lifecycle through real store wiring', () => {
   beforeEach(async () => {
     await ensureInventoryHydrated();
@@ -106,12 +120,23 @@ describe('session lifecycle through real store wiring', () => {
   });
 
   it('clears the character inventory on a forced-fresh init', async () => {
+    // The reset only applies when the character has progress to discard: a
+    // first-ever session leaves the seeded starting kit alone (ec79a96b).
+    seedPriorSession('world-1', 'char-hero');
     seedInventoryItem('char-hero', 'item-1');
     expect(useInventoryStore.getState().getCharacterItems('char-hero')).toHaveLength(1);
 
     await useSessionStore.getState().initializeSession('world-1', 'char-hero', undefined, true);
 
     expect(useInventoryStore.getState().getCharacterItems('char-hero')).toHaveLength(0);
+  });
+
+  it('keeps the inventory on a first-ever forced-fresh init', async () => {
+    seedInventoryItem('char-hero', 'item-1');
+
+    await useSessionStore.getState().initializeSession('world-1', 'char-hero', undefined, true);
+
+    expect(useInventoryStore.getState().getCharacterItems('char-hero')).toHaveLength(1);
   });
 
   it('clears the new session’s stale narrative but preserves unrelated sessions', async () => {

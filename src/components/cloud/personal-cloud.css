@@ -8,11 +8,14 @@
   gap: 1rem;
   min-height: 2rem;
   padding: .35rem 1rem;
-  background: #eaf3ed;
-  color: #234d38;
+  background: hsl(var(--success-background));
+  color: hsl(var(--success-text));
   font-size: .8rem;
 }
-.personal-cloud-offline { background: #fff1ce; color: #62460d; }
+.personal-cloud-offline {
+  background: hsl(var(--warning-background));
+  color: var(--color-warning);
+}
 .personal-cloud-screen {
   min-height: 70vh;
   display: flex;
@@ -26,13 +29,13 @@
 .personal-cloud-screen h1 { font-size: var(--font-size-xl); }
 .personal-cloud-screen button, .personal-cloud-status button {
   padding: .5rem 1rem;
-  border: 1px solid currentColor;
+  border: 1px solid currentcolor;
   border-radius: .4rem;
   cursor: pointer;
 }
 .personal-model-card {
   padding: 1.5rem;
-  border: 1px solid #b6b6aa;
+  border: 1px solid var(--color-border-strong);
   border-radius: .75rem;
   display: grid;
   gap: 1rem;

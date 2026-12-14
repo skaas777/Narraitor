@@ -35,6 +35,9 @@ describe('enhancePromptWithPersonalization Integration', () => {
     (useWorldStore.getState as jest.Mock).mockReturnValue({
       worlds: { 'world-1': mockWorld },
       worldStates: { 'world-1': {} },
+      // Session-scoped threads are read through this selector, not the raw
+      // worldStates map; an empty state means no other-character context.
+      getWorldState: jest.fn(() => ({})),
     });
 
     (useCharacterStore.getState as jest.Mock).mockReturnValue({
@@ -185,16 +188,16 @@ describe('enhancePromptWithPersonalization Integration', () => {
       })),
       lastUpdated: '2026-10-01T00:00:00.000Z',
     });
+    const worldState = {
+      playerCharacterThreads: {
+        'thread-char-a': thread('char-a', 'You collapse in the mud, mortally wounded.', []),
+        'thread-char-b': thread('char-b', 'You share a fire with Hero at the ford.', ['char-1']),
+      },
+    };
     (useWorldStore.getState as jest.Mock).mockReturnValue({
       worlds: { 'world-1': mockWorld },
-      worldStates: {
-        'world-1': {
-          playerCharacterThreads: {
-            'thread-char-a': thread('char-a', 'You collapse in the mud, mortally wounded.', []),
-            'thread-char-b': thread('char-b', 'You share a fire with Hero at the ford.', ['char-1']),
-          },
-        },
-      },
+      worldStates: { 'world-1': worldState },
+      getWorldState: jest.fn(() => worldState),
     });
     (useCharacterStore.getState as jest.Mock).mockReturnValue({
       characters: {
