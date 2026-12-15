@@ -72,30 +72,45 @@ const seedMarginaliaLoreFact = async (page: Page) => {
 /**
  * Park the play surface at its top, deterministically.
  *
- * Auto-follow scrolls the scroller to the bottom when a new segment lands, and
- * its ResizeObserver anchoring can fire a frame or two after the reset below.
- * A single scrollTop write therefore races it: the reset lands first and the
- * observer drags the view back down, which reads as a failure of the invariant
- * under test rather than of the setup. Retry until the position holds across
- * consecutive frames — the assertion still requires scrollTop 0, this only
- * guarantees the setup got there.
+ * Auto-follow scrolls the scroller to the bottom when a segment lands, and the
+ * ResizeObserver that anchors on content growth can re-issue that scroll a
+ * frame (or several) later — a slow runner makes it later. A single write, or
+ * one held for a couple of frames, therefore races it: the reset lands first
+ * and the app drags the view back down, which reads as a failure of the
+ * invariant under test rather than of the setup.
+ *
+ * Re-assert the position every frame and only accept the handover once it has
+ * survived a sustained window of frames. Content growth settles, so the
+ * observer stops firing and the window is reached; the assertion downstream
+ * still requires scrollTop 0, this only guarantees the setup got there.
  */
 const resetScrollerToTop = async (page: Page): Promise<void> => {
+  const STABLE_FRAMES = 20;
+
   await page.waitForFunction(
-    () => {
+    (framesRequired) => {
       const scroller = document.querySelector('.manuscript-overlay-main') as HTMLElement | null;
       if (!scroller) return false;
+
       scroller.scrollTop = 0;
-      return scroller.scrollTop === 0;
+
+      const tracker = window as unknown as {
+        __topSignature?: string;
+        __topStableFrames?: number;
+      };
+      const signature = `${scroller.scrollTop}:${scroller.scrollHeight}:${scroller.clientHeight}`;
+
+      if (scroller.scrollTop !== 0 || tracker.__topSignature !== signature) {
+        tracker.__topSignature = signature;
+        tracker.__topStableFrames = 0;
+        return false;
+      }
+
+      tracker.__topStableFrames = (tracker.__topStableFrames ?? 0) + 1;
+      return tracker.__topStableFrames >= framesRequired;
     },
-    undefined,
-    { timeout: 10000, polling: 'raf' }
-  );
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
-      })
+    STABLE_FRAMES,
+    { timeout: 15000 }
   );
 };
 
