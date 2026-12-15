@@ -74,8 +74,10 @@ jobs:
           2. Download the "storybook-preview-${pr_number}" artifact
           3. Extract and open \`index.html\` in your browser
 
-          **Or wait for merge to develop to see it live at:**
-          https://${owner}.github.io/${repo}/`;
+          **Live site:** https://${owner}.github.io/${repo}/
+          The Pages site is published by the "Deploy Storybook to GitHub Pages"
+          workflow from the develop or main branch, and only once GitHub Pages
+          is enabled for this repository. This PR build never publishes a site.`;
           
           if (existingComment) {
             // Update the existing comment instead of creating a new one
