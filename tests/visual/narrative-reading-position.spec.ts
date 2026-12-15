@@ -221,13 +221,29 @@ test.describe('Play surface reading position', () => {
     });
 
     // The scroll event is what hands control to the reader; growing the page
-    // before it lands races that handover.
+    // before it lands races that handover. scrollTo is synchronous but its
+    // scroll event is delivered on a later frame, so hold the position across
+    // two frames before treating the handover as done — a single read can
+    // still be taken while the surface thinks the reader never left.
     await page.waitForFunction(
       () =>
-        (document.querySelector('.manuscript-overlay-main') as HTMLElement)
-          ?.scrollTop === 0,
+        new Promise<boolean>((resolve) => {
+          const scroller = document.querySelector(
+            '.manuscript-overlay-main'
+          ) as HTMLElement | null;
+          if (!scroller) {
+            resolve(false);
+            return;
+          }
+          const settledAtTop = scroller.scrollTop === 0;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() =>
+              resolve(settledAtTop && scroller.scrollTop === 0)
+            );
+          });
+        }),
       undefined,
-      { timeout: 10000 }
+      { timeout: 10000, polling: 'raf' }
     );
 
     const before = await readScrollState(page);

@@ -28,7 +28,7 @@ test.describe('Characters Generate Modal - Visual', () => {
   });
 
   test('default state', async ({ page }) => {
-    await page.getByRole('button', { name: 'Generate Character' }).first().click();
+    await page.getByRole('button', { name: '生成角色' }).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     // The characters page picks the initial generation type at random between
@@ -40,10 +40,10 @@ test.describe('Characters Generate Modal - Visual', () => {
   });
 
   test('specific figure state', async ({ page }) => {
-    await page.getByRole('button', { name: 'Generate Character' }).first().click();
+    await page.getByRole('button', { name: '生成角色' }).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await page.locator('label', { hasText: 'Specific Known Figure' }).first().click();
+    await page.locator('label', { hasText: '特定知名人物' }).first().click();
     await waitForContentStable(page);
     await expect(dialog).toHaveScreenshot('characters-generate-modal-specific.png');
   });

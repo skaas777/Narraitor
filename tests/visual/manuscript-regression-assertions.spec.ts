@@ -69,6 +69,36 @@ const seedMarginaliaLoreFact = async (page: Page) => {
   });
 };
 
+/**
+ * Park the play surface at its top, deterministically.
+ *
+ * Auto-follow scrolls the scroller to the bottom when a new segment lands, and
+ * its ResizeObserver anchoring can fire a frame or two after the reset below.
+ * A single scrollTop write therefore races it: the reset lands first and the
+ * observer drags the view back down, which reads as a failure of the invariant
+ * under test rather than of the setup. Retry until the position holds across
+ * consecutive frames — the assertion still requires scrollTop 0, this only
+ * guarantees the setup got there.
+ */
+const resetScrollerToTop = async (page: Page): Promise<void> => {
+  await page.waitForFunction(
+    () => {
+      const scroller = document.querySelector('.manuscript-overlay-main') as HTMLElement | null;
+      if (!scroller) return false;
+      scroller.scrollTop = 0;
+      return scroller.scrollTop === 0;
+    },
+    undefined,
+    { timeout: 10000, polling: 'raf' }
+  );
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      })
+  );
+};
+
 test.describe('Manuscript regression assertions', () => {
   test('Play surface keeps location visible and offers the way back to a new segment', async ({ page }) => {
     await seedTestData(page);
@@ -199,7 +229,7 @@ test.describe('Manuscript regression assertions', () => {
     // The reader scrolled up, so the new beat must not move them. It waits at
     // the bottom behind an affordance instead — this used to scroll into view
     // on its own, which is the yank the play surface no longer performs.
-    const jumpToLatest = page.getByRole('button', { name: /jump to latest/i });
+    const jumpToLatest = page.getByRole('button', { name: /跳到最新/ });
     await expect(jumpToLatest).toBeVisible({ timeout: 10000 });
 
     const heldPosition = await page.evaluate(() => {
@@ -288,7 +318,7 @@ test.describe('Manuscript regression assertions', () => {
 
     await page.getByRole('button', { name: 'Arasaka' }).first().click();
     await expect(
-      page.getByRole('complementary', { name: 'Definition: Arasaka' })
+      page.getByRole('complementary', { name: '定义：Arasaka' })
     ).toBeVisible();
 
     const geometry = await page.evaluate(() => {
@@ -389,7 +419,7 @@ test.describe('Manuscript regression assertions', () => {
 
     await page.getByRole('button', { name: 'Arasaka' }).first().click();
     await expect(
-      page.getByRole('complementary', { name: 'Definition: Arasaka' })
+      page.getByRole('complementary', { name: '定义：Arasaka' })
     ).toBeVisible();
 
     const geometry = await page.evaluate(() => {
@@ -502,6 +532,24 @@ test.describe('Manuscript regression assertions', () => {
     });
     await page.waitForSelector('.narrative-segment', { timeout: 10000 });
 
+    // Let the resumed-session initial auto-scroll (a 100ms delayed smooth
+    // scroll) finish before replacing the transcript; otherwise its timer can
+    // fire after the reset below and scroll the scroller back to the bottom.
+    await page
+      .waitForFunction(
+        () => {
+          const scroller = document.querySelector('.manuscript-overlay-main') as HTMLElement | null;
+          if (!scroller) return false;
+          return (
+            scroller.scrollHeight <= scroller.clientHeight + 1 ||
+            scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1
+          );
+        },
+        undefined,
+        { timeout: 5000 }
+      )
+      .catch(() => {});
+
     await page.evaluate(() => {
       const store = (window as any).useNarrativeStore?.getState?.();
       if (!store?.clearSessionSegments || !store?.addSegment) {
@@ -548,11 +596,11 @@ test.describe('Manuscript regression assertions', () => {
     // by design. That's a real, separate feature, not this lane's failure
     // mode; scroll back to the top to measure the invariant this test
     // actually names — both marks placed correctly and clear of each other —
-    // independent of auto-follow's own target.
-    await page.evaluate(() => {
-      const scroller = document.querySelector('.manuscript-overlay-main');
-      if (scroller) (scroller as HTMLElement).scrollTop = 0;
-    });
+    // independent of auto-follow's own target. Wait for the segment-change
+    // effect (and its scroll) to flush before resetting: the callouts render
+    // in the same commit, so resetting immediately races the effect and lets
+    // it scroll the view back down.
+    await resetScrollerToTop(page);
     await page.waitForTimeout(100);
 
     const geometry = await page.evaluate(() => {
@@ -714,10 +762,7 @@ test.describe('Manuscript regression assertions', () => {
       { timeout: 10000 }
     );
 
-    await page.evaluate(() => {
-      const scroller = document.querySelector('.manuscript-overlay-main');
-      if (scroller) (scroller as HTMLElement).scrollTop = 0;
-    });
+    await resetScrollerToTop(page);
     await page.waitForTimeout(100);
 
     const geometry = await page.evaluate(() => {
@@ -785,7 +830,7 @@ test.describe('Manuscript regression assertions', () => {
     // the base rule's font-size bump (missed in the initial #1683 pass), so this
     // opens the real drawer rather than only checking the base-rule selector.
     await seedJournalEntriesForVisual(page);
-    await page.getByRole('button', { name: 'Journal' }).click();
+    await page.getByRole('button', { name: '日志' }).click();
     await page.waitForSelector('.manuscript-journal-snapshot-meta', { timeout: 10000 });
 
     const metaFontSize = await page.evaluate(() => {

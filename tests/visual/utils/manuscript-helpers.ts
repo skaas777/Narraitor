@@ -74,6 +74,13 @@ export const openAppDrawer = async (
   page: Page,
   drawerLabel: AppDrawerName,
 ): Promise<void> => {
+  const drawerButtonLabels: Record<AppDrawerName, string> = {
+    Inventory: '背包',
+    'Story Summary': '故事摘要',
+    'Choice History': '选项历史',
+    Journal: '日志',
+  };
+
   if (drawerLabel === 'Inventory') {
     await seedInventoryItemsForVisual(page);
   } else if (drawerLabel === 'Story Summary') {
@@ -82,7 +89,7 @@ export const openAppDrawer = async (
     await seedJournalEntriesForVisual(page);
   }
 
-  await page.getByRole('button', { name: drawerLabel }).click();
+  await page.getByRole('button', { name: drawerButtonLabels[drawerLabel] }).click();
   const drawer = page.locator('[data-testid="manuscript-drawer"]');
   await expect(drawer).toBeVisible();
 
@@ -118,7 +125,7 @@ export const applyAppStreamingVisualState = async (
 
     if (input) {
       input.disabled = true;
-      input.placeholder = 'Generating response...';
+      input.placeholder = '正在生成回复……';
     }
 
     if (send) {

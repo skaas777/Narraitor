@@ -20,31 +20,31 @@ test.describe('Character Table View', () => {
 
   test('should display table view with all columns and elements', async ({ page }) => {
     // Switch to table
-    const tableBtn = page.getByRole('button', { name: 'Table view' });
+    const tableBtn = page.getByRole('button', { name: '表格视图' });
     await tableBtn.click();
     await waitForContentStable(page);
 
-    const table = page.getByRole('table', { name: 'Characters table' });
+    const table = page.getByRole('table', { name: '角色表格' });
     await expect(table).toBeVisible();
 
     // Verify all column headers
-    await expect(table.getByRole('button', { name: 'Name' })).toBeVisible();
-    await expect(table.getByRole('button', { name: 'Level' })).toBeVisible();
-    await expect(table.getByRole('button', { name: 'Type' })).toBeVisible();
-    await expect(table.getByRole('button', { name: 'Created' })).toBeVisible();
-    await expect(table.getByText('Actions')).toBeVisible();
+    await expect(table.getByRole('button', { name: '名称' })).toBeVisible();
+    await expect(table.getByRole('button', { name: '等级' })).toBeVisible();
+    await expect(table.getByRole('button', { name: '类型' })).toBeVisible();
+    await expect(table.getByRole('button', { name: '创建时间' })).toBeVisible();
+    await expect(table.getByText('操作')).toBeVisible();
 
     // Verify portraits render
     await expect(page.locator('.component-character-portrait').first()).toBeVisible();
 
     // Verify action buttons
-    await expect(page.getByRole('button', { name: /View/ }).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: /Play as/ }).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: /Edit/ }).first()).toBeVisible();
-    await expect(page.getByRole('button', { name: /Delete/ }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /查看/ }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /扮演/ }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /编辑/ }).first()).toBeVisible();
+    await expect(page.getByRole('button', { name: /删除/ }).first()).toBeVisible();
 
     // Verify type badges
-    await expect(page.locator('text=/Known Figure|Original/').first()).toBeVisible();
+    await expect(page.locator('text=/知名人物|原创/').first()).toBeVisible();
 
     // Single screenshot captures all elements
     await hideDynamicContent(page);
@@ -52,8 +52,8 @@ test.describe('Character Table View', () => {
   });
 
   test('should toggle between grid and table view', async ({ page }) => {
-    const gridBtn = page.getByRole('button', { name: 'Grid view' });
-    const tableBtn = page.getByRole('button', { name: 'Table view' });
+    const gridBtn = page.getByRole('button', { name: '网格视图' });
+    const tableBtn = page.getByRole('button', { name: '表格视图' });
 
     // Default is grid
     await expect(gridBtn).toHaveAttribute('aria-pressed', 'true');
@@ -61,7 +61,7 @@ test.describe('Character Table View', () => {
     // Switch to table
     await tableBtn.click();
     await waitForContentStable(page);
-    await expect(page.getByRole('table', { name: 'Characters table' })).toBeVisible();
+    await expect(page.getByRole('table', { name: '角色表格' })).toBeVisible();
     await expect(tableBtn).toHaveAttribute('aria-pressed', 'true');
 
     // Switch back to grid
@@ -73,16 +73,16 @@ test.describe('Character Table View', () => {
 
   test('should persist view mode preference', async ({ page }) => {
     // Switch to table view
-    await page.getByRole('button', { name: 'Table view' }).click();
+    await page.getByRole('button', { name: '表格视图' }).click();
     await waitForContentStable(page);
-    await expect(page.getByRole('table', { name: 'Characters table' })).toBeVisible();
+    await expect(page.getByRole('table', { name: '角色表格' })).toBeVisible();
 
     // Reload page
     await page.reload();
     await waitForContentStable(page);
 
     // Verify table view persisted
-    await expect(page.getByRole('table', { name: 'Characters table' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Table view' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('table', { name: '角色表格' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '表格视图' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

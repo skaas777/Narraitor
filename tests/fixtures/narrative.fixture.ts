@@ -175,6 +175,61 @@ export const SAMPLE_DECISIONS: Decision[] = [
     narrativeSegmentId: 'segment-cyberpunk-2',
   },
   {
+    // Live, unanswered decision bound to the latest cyberpunk segment. The
+    // play surface only renders unanswered decisions whose source segment is
+    // the latest one (getCurrentDecision), so a resumed session needs this
+    // entry to show the choices rail and its skill-check badges.
+    id: 'decision-cyberpunk-47f',
+    prompt: 'The service corridor splits ahead. How do you proceed?',
+    options: [
+      {
+        id: 'option-scan-floor',
+        text: 'Scan the corridor for security nodes',
+        alignment: 'neutral' as const,
+        hint: 'Use Hacking to map patrol patterns before moving',
+        requirements: [
+          {
+            type: 'skill' as const,
+            targetId: 'skill-world-cyberpunk-2077-1',
+            operator: 'gte',
+            value: 12,
+          },
+        ],
+      },
+      {
+        id: 'option-blend-route',
+        text: 'Slip through using the maintenance staff routes',
+        alignment: 'lawful' as const,
+        hint: 'Streetwise knowledge keeps you out of sight',
+        requirements: [
+          {
+            type: 'skill' as const,
+            targetId: 'skill-world-cyberpunk-2077-2',
+            operator: 'gte',
+            value: 8,
+          },
+        ],
+      },
+      {
+        id: 'option-rush-server',
+        text: 'Dash straight for the server room',
+        alignment: 'chaotic' as const,
+        hint: 'Fast and loud',
+        requirements: [
+          {
+            type: 'skill' as const,
+            targetId: 'skill-world-cyberpunk-2077-1',
+            operator: 'gte',
+            value: 10,
+          },
+        ],
+      },
+    ],
+    contextSummary: 'Inside the Arasaka tower approaching the 47th floor',
+    decisionWeight: 'major' as const,
+    narrativeSegmentId: 'segment-cyberpunk-4',
+  },
+  {
     id: 'decision-fantasy-investigation',
     prompt:
       'Where do you begin your investigation into the stolen Dragon Codex?',

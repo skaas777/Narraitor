@@ -18,8 +18,8 @@ test.describe('Worlds grid/table view', () => {
   });
 
   test('should toggle between grid and table view', async ({ page }) => {
-    const gridBtn = page.getByRole('button', { name: 'Grid view' });
-    const tableBtn = page.getByRole('button', { name: 'Table view' });
+    const gridBtn = page.getByRole('button', { name: '网格视图' });
+    const tableBtn = page.getByRole('button', { name: '表格视图' });
 
     // Default is grid
     await expect(gridBtn).toHaveAttribute('aria-pressed', 'true');
@@ -27,7 +27,7 @@ test.describe('Worlds grid/table view', () => {
     // Switch to table
     await tableBtn.click();
     await waitForContentStable(page);
-    await expect(page.getByRole('table', { name: 'Worlds table' })).toBeVisible();
+    await expect(page.getByRole('table', { name: '世界表格' })).toBeVisible();
     await expect(tableBtn).toHaveAttribute('aria-pressed', 'true');
 
     // Switch back to grid

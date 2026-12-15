@@ -176,7 +176,7 @@ test.describe('World details NPC portraits', () => {
     });
 
     // Wait for the NPC section heading
-    await page.waitForSelector('text=NPCs', { timeout: 10000 });
+    await page.waitForSelector('text=你可能会遇到的角色', { timeout: 10000 });
 
     // Wait for NPCs to be visible
     await expect(page.locator('text=Elara Moonwhisper')).toBeVisible({

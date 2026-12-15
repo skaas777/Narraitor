@@ -76,8 +76,8 @@ const seedConsequenceState = async (page: Page, options: { selectOption: boolean
           ...state.worldStates,
           [worldId]: {
             npcRelationships: {
-              'npc-raven': { trust: 80, sentiment: 45, lastInteraction: iso, sessionId: 'visual-seed' },
-              'npc-kira': { trust: 22, sentiment: -40, lastInteraction: iso, sessionId: 'visual-seed' },
+              'npc-raven': { trust: 80, sentiment: 45, lastInteraction: iso, sessionId: 'session-cyberpunk-ghost' },
+              'npc-kira': { trust: 22, sentiment: -40, lastInteraction: iso, sessionId: 'session-cyberpunk-ghost' },
             },
             majorEvents: [],
             storyCheckpoints: [],
@@ -162,13 +162,13 @@ test.describe('Choice consequences in the play surface (#468)', () => {
     // Outcome callout carries the structured consequence chips.
     const chips = page.locator('.choice-outcome-consequences').first();
     await expect(chips).toBeVisible({ timeout: 10000 });
-    await expect(chips.locator('.choice-outcome-chip[data-kind="relationship"]')).toHaveText('Kira Tanaka −15 trust');
-    await expect(chips.locator('.choice-outcome-chip[data-kind="alignment"]')).toHaveText('Order +12');
+    await expect(chips.locator('.choice-outcome-chip[data-kind="relationship"]')).toHaveText('Kira Tanaka 信任 −15');
+    await expect(chips.locator('.choice-outcome-chip[data-kind="alignment"]')).toHaveText('秩序 +12');
 
     // SceneStatus participants carry trust-derived disposition tags.
     const sceneStatus = page.locator('.component-scene-status').first();
-    await expect(sceneStatus.locator('.scene-status-disposition[data-disposition="trusted"]')).toHaveText('Trusted');
-    await expect(sceneStatus.locator('.scene-status-disposition[data-disposition="hostile"]')).toHaveText('Hostile');
+    await expect(sceneStatus.locator('.scene-status-disposition[data-disposition="trusted"]')).toHaveText('信任');
+    await expect(sceneStatus.locator('.scene-status-disposition[data-disposition="hostile"]')).toHaveText('敌对');
 
     await waitForContentStable(page);
     await hideDynamicContent(page);
@@ -181,7 +181,7 @@ test.describe('Choice consequences in the play surface (#468)', () => {
     await openCharacterPanel(page);
     const alignmentRow = page.getByTestId('character-snapshot-alignment');
     await expect(alignmentRow).toBeVisible();
-    await expect(alignmentRow).toContainText('Chaotic');
+    await expect(alignmentRow).toContainText('混乱');
     await expect(page.locator('.manuscript-hud-character-panel')).toHaveScreenshot(
       'character-snapshot-alignment-ds3.png',
     );
@@ -194,7 +194,7 @@ test.describe('Choice consequences in the play surface (#468)', () => {
 
     // Before: chaotic character, no relationship delta applied yet.
     await openCharacterPanel(page);
-    await expect(page.getByTestId('character-snapshot-alignment')).toContainText('Chaotic');
+    await expect(page.getByTestId('character-snapshot-alignment')).toContainText('混乱');
 
     // Drive the real store action — no AI involved.
     await page.evaluate(
@@ -210,7 +210,7 @@ test.describe('Choice consequences in the play surface (#468)', () => {
 
     // The alignment consequence (+12) moves -42 (Chaotic) to -30 (Neutral)
     // and the snapshot label updates live.
-    await expect(page.getByTestId('character-snapshot-alignment')).toContainText('Neutral');
+    await expect(page.getByTestId('character-snapshot-alignment')).toContainText('中立');
 
     // The trust delta landed in world state (50 default would be wrong: we
     // seeded Kira at 22, so -15 clamps the merge at 7 -> still hostile).

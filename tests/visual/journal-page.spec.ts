@@ -33,10 +33,10 @@ test.describe('Journal Page', () => {
     });
     await expect(page.getByTestId('journal-list-pane')).toBeVisible({ timeout: 10000 });
 
-    const entryButtons = page.getByRole('button', { name: /select entry:/i });
+    const entryButtons = page.getByRole('button', { name: /选择条目：/ });
     await expect(entryButtons).toHaveCount(4, { timeout: 10000 });
 
-    const worldEventEntry = page.getByRole('button', { name: 'Select entry: World Event' });
+    const worldEventEntry = page.getByRole('button', { name: '选择条目：World Event' });
     await expect(worldEventEntry).toBeVisible({ timeout: 10000 });
     await worldEventEntry.click();
     await expect(
@@ -52,9 +52,9 @@ test.describe('Journal Page', () => {
     await expect(emptyPreview).not.toHaveText(/no image/i);
 
     // Verify journal page content is visible
-    await expect(page.getByRole('heading', { level: 1, name: /Journal in/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /中的日志/ })).toBeVisible();
     await expect(
-      page.getByTestId('journal-list-pane').getByRole('heading', { name: 'Entries' })
+      page.getByTestId('journal-list-pane').getByRole('heading', { name: '条目' })
     ).toBeVisible();
 
     // Take screenshot of journal page
@@ -82,7 +82,7 @@ test.describe('Journal Page', () => {
     });
     await expect(page.getByTestId('journal-list-pane')).toBeVisible({ timeout: 10000 });
 
-    const worldEventEntry = page.getByRole('button', { name: 'Select entry: World Event' });
+    const worldEventEntry = page.getByRole('button', { name: '选择条目：World Event' });
     await expect(worldEventEntry).toBeVisible({ timeout: 10000 });
     await worldEventEntry.click();
     await expect(
@@ -111,7 +111,7 @@ test.describe('Journal Page', () => {
     });
     await expect(page.getByTestId('journal-list-pane')).toBeVisible({ timeout: 10000 });
 
-    const worldEventEntry = page.getByRole('button', { name: 'Select entry: World Event' });
+    const worldEventEntry = page.getByRole('button', { name: '选择条目：World Event' });
     await expect(worldEventEntry).toBeVisible({ timeout: 10000 });
     await worldEventEntry.click();
     await expect(
