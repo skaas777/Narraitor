@@ -17,7 +17,7 @@ test('Guided first-time experience snapshots (steps 0-2)', async ({ page }) => {
   // so unlike its sibling specs this one has no waitForStoreReady to gate on —
   // the assertion itself has to carry the cold-compile budget (#1519). The 5s
   // default clears by ~120ms warm and fails outright once a chunk stalls.
-  await expect(page.getByRole('heading', { name: 'First time?' })).toBeVisible({
+  await expect(page.getByRole('heading', { name: '第一次来？' })).toBeVisible({
     timeout: 30000,
   });
   await expect
@@ -27,7 +27,7 @@ test('Guided first-time experience snapshots (steps 0-2)', async ({ page }) => {
       )
     )
     .toBe(true);
-  // The "First time?" title renders in the italic Newsreader webfont
+  // The "第一次来？" title renders in the italic Newsreader webfont
   // (--font-narrative, next/font with display: 'swap'). Without waiting for
   // the swap, an occasional slow font fetch (cold CI dev-server compile)
   // leaves the fallback-font glyphs painted at screenshot time, producing
@@ -36,18 +36,18 @@ test('Guided first-time experience snapshots (steps 0-2)', async ({ page }) => {
   await page.evaluate(() => document.fonts.ready);
 
   // Step 0: Welcome
-  await expect(page).toHaveScreenshot(`tutorial-intro-onboarding-step${zeroPad(0)}.png`, {
+  await expect.soft(page).toHaveScreenshot(`tutorial-intro-onboarding-step${zeroPad(0)}.png`, {
     fullPage: false,
   });
 
-  const nextButton = page.getByRole('button', { name: 'Next' });
+  const nextButton = page.getByRole('button', { name: '下一步' });
 
   // Step 1: Concept
   await nextButton.click();
   await page.waitForTimeout(500);
   await waitForContentStable(page);
   await page.evaluate(() => document.fonts.ready);
-  await expect(page).toHaveScreenshot(`tutorial-intro-onboarding-step${zeroPad(1)}.png`, {
+  await expect.soft(page).toHaveScreenshot(`tutorial-intro-onboarding-step${zeroPad(1)}.png`, {
     fullPage: false,
   });
 
@@ -56,7 +56,7 @@ test('Guided first-time experience snapshots (steps 0-2)', async ({ page }) => {
   await page.waitForTimeout(500);
   await waitForContentStable(page);
   await page.evaluate(() => document.fonts.ready);
-  await expect(page).toHaveScreenshot(`tutorial-intro-onboarding-step${zeroPad(2)}.png`, {
+  await expect.soft(page).toHaveScreenshot(`tutorial-intro-onboarding-step${zeroPad(2)}.png`, {
     fullPage: false,
   });
 });

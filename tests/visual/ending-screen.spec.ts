@@ -170,19 +170,19 @@ test.describe('EndingScreen Visual Tests', () => {
 
     // Trigger End Story button from Hero actions (now in top right)
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     // Wait for the ending screen to render
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback state: placeholder button is visible, hero image is not rendered
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     // Give extra time for rendering settle
@@ -247,19 +247,19 @@ test.describe('EndingScreen Visual Tests', () => {
     await page.goto('/worlds/world-cyberpunk-2077/play');
     await waitForActiveSession(page);
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     // Wait for the ending screen to render
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback state: placeholder button is visible, hero image is not rendered
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     await page.waitForTimeout(1000);
@@ -317,19 +317,19 @@ test.describe('EndingScreen Visual Tests', () => {
     await page.goto('/worlds/world-cyberpunk-2077/play');
     await waitForActiveSession(page);
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     // Wait for the ending screen to render
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback state: placeholder button is visible, hero image is not rendered
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     await page.waitForTimeout(1000);
@@ -391,19 +391,19 @@ test.describe('EndingScreen Visual Tests', () => {
     await page.goto('/worlds/world-cyberpunk-2077/play');
     await waitForActiveSession(page);
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     // Wait for the ending screen to render
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback state: placeholder button is visible, hero image is not rendered
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     await page.waitForTimeout(1000);
@@ -464,18 +464,18 @@ test.describe('EndingScreen Visual Tests', () => {
     await page.goto('/worlds/world-cyberpunk-2077/play');
     await waitForActiveSession(page);
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback state: placeholder button is visible, hero image is not rendered
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     await page.waitForTimeout(1000);
@@ -528,18 +528,18 @@ test.describe('EndingScreen Visual Tests', () => {
     await page.goto('/worlds/world-cyberpunk-2077/play');
     await waitForActiveSession(page);
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback state: placeholder button is visible, hero image is not rendered
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     await page.waitForTimeout(1000);
@@ -592,18 +592,18 @@ test.describe('EndingScreen Visual Tests', () => {
     await waitForActiveSession(page);
 
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Trigger image generation and verify hero image renders
-    const generateButton = page.getByRole('button', { name: 'Generate ending image' });
+    const generateButton = page.getByRole('button', { name: '生成结局图片' });
     await expect(generateButton).toBeVisible();
     await generateButton.click();
 
@@ -662,18 +662,18 @@ test.describe('EndingScreen Visual Tests', () => {
     await waitForActiveSession(page);
 
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Trigger image generation and verify hero image renders
-    const generateButton = page.getByRole('button', { name: 'Generate ending image' });
+    const generateButton = page.getByRole('button', { name: '生成结局图片' });
     await expect(generateButton).toBeVisible();
     await generateButton.click();
 
@@ -745,23 +745,23 @@ test.describe('EndingScreen Visual Tests', () => {
 
     // Trigger End Story button from Hero actions
     await page.waitForTimeout(100);
-    const endButton = page.getByRole('button', { name: 'End Story' });
+    const endButton = page.getByRole('button', { name: '结束故事' });
     await endButton.scrollIntoViewIfNeeded();
     await expect(endButton).toBeVisible();
     await expect(endButton).toBeEnabled();
     await endButton.click();
-    await page.waitForSelector('[role="dialog"]:has-text("End Story")', { timeout: 5000 });
-    await page.locator('[role="dialog"] button:has-text("End Story")').click();
+    await page.waitForSelector('[role="dialog"]:has-text("结束故事")', { timeout: 5000 });
+    await page.locator('[role="dialog"] button:has-text("确认结束故事")').click();
 
     // Wait for the ending screen to render
     await page.waitForSelector('[data-testid="ending-screen"]', { timeout: 10000 });
 
     // Assert fallback hero state
-    await expect(page.getByRole('button', { name: 'Generate ending image' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '生成结局图片' })).toBeVisible();
     await expect(page.locator('.component-ending-screen-hero-image')).not.toBeVisible();
 
     // Click to expand the "Your Story" section
-    const yourStoryButton = page.getByRole('button', { name: /Your Story/i }).first();
+    const yourStoryButton = page.getByRole('button', { name: /你的故事/ }).first();
     await expect(yourStoryButton).toBeVisible();
     await yourStoryButton.click();
 

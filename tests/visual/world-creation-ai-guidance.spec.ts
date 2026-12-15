@@ -77,28 +77,28 @@ test.describe('World Creation Wizard AI Guidance', () => {
 
   test('should display genre-specific guidance on Basic Info step', async ({ page }) => {
     // Initially shows default guidance for world name (worldData.genre is undefined)
-    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: 'Examples: Aurora Frontier, The Obsidian Accord, Echoes of Verdant' })).toBeVisible();
+    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: '示例：极光边境, 黑曜石盟约, 翠绿回响' })).toBeVisible();
 
     // Select fantasy explicitly to trigger fantasy guidance
     await page.getByTestId('world-genre-select').selectOption('fantasy');
-    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: 'Examples: Elderwind Realms, The Shattered Grove, Crown of Embers' })).toBeVisible();
-    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: 'Mention how magic works, who wields it, and the legendary stakes your heroes face.' })).toBeVisible();
+    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: '示例：古风界域, 破碎林地, 余烬之冠' })).toBeVisible();
+    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: '提及魔法如何运作、谁能使用它，以及你的英雄们面临的传奇级利害关系。' })).toBeVisible();
 
     // Change genre to 'sci-fi' and verify guidance updates
     await page.getByTestId('world-genre-select').selectOption('sci-fi');
-    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: 'Examples: Nova Arcology, Helios Verge, Protocol Horizon' })).toBeVisible();
-    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: 'Call out the technology level, the frontier being explored, and any runaway science experiments.' })).toBeVisible();
+    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: '示例：新星巨构, 赫利俄斯边缘, 协议地平线' })).toBeVisible();
+    await expect(page.getByTestId('wizard-form-help-text').filter({ hasText: '点明科技水平、正在探索的边疆，以及任何失控的科学实验。' })).toBeVisible();
   });
 
   test('should display AI suggestion generation flow on Description step', async ({ page }) => {
     // Select required genre and proceed to description step
     await page.getByTestId('world-genre-select').selectOption('fantasy');
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: '下一步' }).click();
     await expect(page.getByTestId('description-step')).toBeVisible();
 
     // Initially the description is empty, so generate button should be disabled
     await expect(page.getByTestId('generate-ai-suggestions')).toBeDisabled();
-    await expect(page.getByText('Add at least 50 characters so we can understand your world before generating suggestions.')).toBeVisible();
+    await expect(page.getByText('请至少添加 50 个字符，以便我们在生成建议前了解你的世界。')).toBeVisible();
 
     // Fill a long enough description to enable AI generation
     const longDescription = 'A world where magic and technology coexist in constant conflict. Ancient magical forces clash with futuristic tech.';
@@ -111,16 +111,16 @@ test.describe('World Creation Wizard AI Guidance', () => {
 
     // Wait for suggestions to appear
     await expect(page.getByTestId('ai-suggestion-preview')).toBeVisible();
-    await expect(page.getByText('Attributes to explore')).toBeVisible();
-    await expect(page.getByText('Skill ideas')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Regenerate suggestions' })).toBeVisible();
-    await expect(page.getByText('Generated from your description')).toBeVisible();
+    await expect(page.getByText('可探索的属性')).toBeVisible();
+    await expect(page.getByText('技能灵感')).toBeVisible();
+    await expect(page.getByRole('button', { name: '重新生成建议' })).toBeVisible();
+    await expect(page.getByText('根据你的描述生成')).toBeVisible();
   });
 
   test('should show outdated description warning after modification', async ({ page }) => {
     // Select required genre and proceed to description step
     await page.getByTestId('world-genre-select').selectOption('fantasy');
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByRole('button', { name: '下一步' }).click();
     await expect(page.getByTestId('description-step')).toBeVisible();
 
     // Generate suggestions
@@ -135,7 +135,7 @@ test.describe('World Creation Wizard AI Guidance', () => {
 
     // Verify outdated warning appears
     await expect(page.getByTestId('ai-description-outdated')).toBeVisible();
-    await expect(page.getByText('Your description has changed since the last generation. Regenerate suggestions to keep them aligned.')).toBeVisible();
+    await expect(page.getByText('自上次生成后，你的描述已发生变化。请重新生成建议以保持一致。')).toBeVisible();
 
     // Regenerate suggestions and verify warning disappears (mock responds instantly)
     await page.getByTestId('generate-ai-suggestions').click();

@@ -19,7 +19,7 @@ test.describe('Issue 1494 visual polish regressions', () => {
   }) => {
     await seedBaseData(page);
     await page.goto('/characters/create');
-    await expect(page.getByRole('heading', { name: 'World Required' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '必须选择世界' })).toBeVisible();
     await waitForContentStable(page);
     await hideDynamicContent(page);
 
@@ -49,9 +49,9 @@ test.describe('Issue 1494 visual polish regressions', () => {
     await hideDynamicContent(page);
 
     const controls = page.locator('.settings-export-import');
-    const exportButton = controls.getByRole('button', { name: 'Export Game Data' });
+    const exportButton = controls.getByRole('button', { name: '导出游戏数据' });
     const importButton = controls.getByRole('button', {
-      name: 'Import Game Data',
+      name: '导入游戏数据',
       exact: true,
     });
 
@@ -75,7 +75,7 @@ test.describe('Issue 1494 visual polish regressions', () => {
   }) => {
     await seedTestData(page);
     await page.goto('/characters/char-cyberpunk-hacker/edit');
-    await expect(page.getByRole('heading', { name: 'Edit Character' })).toBeVisible({
+    await expect(page.getByRole('heading', { name: /编辑角色/ })).toBeVisible({
       timeout: 15000,
     });
     await waitForContentStable(page);
@@ -83,8 +83,8 @@ test.describe('Issue 1494 visual polish regressions', () => {
     await pinAppShell(page);
 
     const editor = page.locator('.component-character-editor');
-    const basicInfo = findSectionByTitle(page, editor, 'Basic Information');
-    const background = findSectionByTitle(page, editor, 'Background');
+    const basicInfo = findSectionByTitle(page, editor, '基本信息');
+    const background = findSectionByTitle(page, editor, '背景');
 
     await expect(basicInfo.getByTestId('collapsible-section-content')).toHaveAttribute(
       'aria-hidden',

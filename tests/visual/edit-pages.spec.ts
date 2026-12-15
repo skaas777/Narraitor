@@ -55,8 +55,8 @@ test.describe('Edit Pages Visual Tests', () => {
     // Wait for character data to load
     await page.waitForFunction(() => {
       return document.body.textContent && 
-             !document.body.textContent.includes('Character not found') &&
-             (document.body.textContent.includes('Edit Character') || document.body.textContent.includes('CharacterEditor'));
+             !document.body.textContent.includes('未找到角色') &&
+             (document.body.textContent.includes('编辑角色') || document.body.textContent.includes('CharacterEditor'));
     }, { timeout: 10000 });
     
     await hideDynamicContent(page);
@@ -127,8 +127,8 @@ test.describe('Edit Pages Visual Tests', () => {
     await waitForContentStable(page);
     await page.waitForFunction(() => {
       return document.body.textContent && 
-             !document.body.textContent.includes('Character not found') &&
-             (document.body.textContent.includes('Edit Character') || document.body.textContent.includes('CharacterEditor'));
+             !document.body.textContent.includes('未找到角色') &&
+             (document.body.textContent.includes('编辑角色') || document.body.textContent.includes('CharacterEditor'));
     }, { timeout: 10000 });
     await hideDynamicContent(page);
     await expandAllCollapsibleSections(page);
@@ -144,8 +144,8 @@ test.describe('Edit Pages Visual Tests', () => {
     await waitForContentStable(page);
     await page.waitForFunction(() => {
       return document.body.textContent && 
-             !document.body.textContent.includes('Character not found') &&
-             (document.body.textContent.includes('Edit Character') || document.body.textContent.includes('CharacterEditor'));
+             !document.body.textContent.includes('未找到角色') &&
+             (document.body.textContent.includes('编辑角色') || document.body.textContent.includes('CharacterEditor'));
     }, { timeout: 10000 });
     await hideDynamicContent(page);
     await expandAllCollapsibleSections(page);

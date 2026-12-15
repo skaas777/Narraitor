@@ -147,7 +147,7 @@ test.describe('Manuscript Layout Specific Tests', () => {
     await expect(page.locator('[data-testid="manuscript-session-shell"]')).toBeVisible();
     await expect(page.locator('[data-testid="manuscript-decision-block"]')).toBeVisible();
 
-    await expect(page.getByRole('button', { name: /close/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /关闭/ })).toBeVisible();
 
     // DS3 stacks the scene-status rail as a compact console bar above the
     // narrative (`.manuscript-characters-rail { display: block;

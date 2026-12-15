@@ -31,13 +31,13 @@ test('World creation tour: Review Skills (tour steps 15-18)', async ({ page }) =
   await page.waitForTimeout(600);
   await stopTour(page);
 
-  await page.locator('[data-tutorial="genre-picker"]').selectOption('Cyberpunk');
+  await page.locator('[data-tutorial="genre-picker"]').selectOption('cyberpunk');
   await page.locator('[data-tutorial="world-name"]').fill('Test World');
-  await page.locator('.component-wizard-container').getByRole('button', { name: 'Next' }).click();
+  await page.locator('.component-wizard-container').getByRole('button', { name: '下一步' }).click();
   await waitForContentStable(page);
 
   await page.locator('[data-tutorial="world-description"]').fill('A neon-lit cyberpunk world where megacorporations rule the streets and hackers fight for survival in the digital shadows. The air is thick with smog and the glow of holographic advertisements.');
-  await page.locator('.component-wizard-container').getByRole('button', { name: 'Next' }).click();
+  await page.locator('.component-wizard-container').getByRole('button', { name: '下一步' }).click();
   
   // Wait for processing overlay
   await page.waitForSelector('[data-testid="processing-overlay"]', { state: 'hidden', timeout: 30000 }).catch(() => {});
@@ -49,11 +49,11 @@ test('World creation tour: Review Skills (tour steps 15-18)', async ({ page }) =
   if (await addCustomAttributeBtn.count() > 0) {
     await addCustomAttributeBtn.click();
     await page.waitForTimeout(300);
-    const attributeNameInput = page.getByRole('textbox', { name: 'Attribute Name *' });
+    const attributeNameInput = page.locator('#attribute-name');
     if (await attributeNameInput.count() > 0) {
       await attributeNameInput.fill('Test Attribute');
       await page.waitForTimeout(150);
-      const createAttributeBtn = page.getByRole('button', { name: 'Create Attribute' });
+      const createAttributeBtn = page.getByRole('button', { name: '创建属性' });
       if (await createAttributeBtn.count() > 0) {
         await createAttributeBtn.click();
         await page.waitForTimeout(300);
@@ -61,7 +61,7 @@ test('World creation tour: Review Skills (tour steps 15-18)', async ({ page }) =
     }
   }
   
-  await page.locator('.component-wizard-container').getByRole('button', { name: 'Next' }).click();
+  await page.locator('.component-wizard-container').getByRole('button', { name: '下一步' }).click();
   await waitForContentStable(page);
 
   for (const stepIndex of steps) {
@@ -69,6 +69,6 @@ test('World creation tour: Review Skills (tour steps 15-18)', async ({ page }) =
     await waitForTooltip(page);
     await hideTourOverlay(page);
     const clip = await getVisibleTutorialClip(page);
-    await expect(page).toHaveScreenshot(`tutorial-world-creation-skills-${zeroPad(stepIndex)}.png`, { clip });
+    await expect.soft(page).toHaveScreenshot(`tutorial-world-creation-skills-${zeroPad(stepIndex)}.png`, { clip });
   }
 });

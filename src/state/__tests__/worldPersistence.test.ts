@@ -322,10 +322,14 @@ describe('World Persistence Infrastructure', () => {
       backing.set('test-key', { test: 'data' });
 
       const mockStore = createMockStore();
+      const transaction = setupMockTransaction(mockDBInstance, mockStore);
       mockStore.put.mockImplementation((record: { id: string; value: unknown }) => {
         backing.set(record.id, record.value);
         const req = createMockRequest();
         triggerSuccess(req);
+        // A real IndexedDB transaction commits once its request settles;
+        // setItem resolves on `oncomplete`, not on the request's own success.
+        setTimeout(() => transaction.oncomplete?.(), 0);
         return req;
       });
       mockStore.get.mockImplementation((key: string) => {
@@ -334,7 +338,6 @@ describe('World Persistence Infrastructure', () => {
         triggerSuccess(req, val !== undefined ? { value: val } : undefined);
         return req;
       });
-      setupMockTransaction(mockDBInstance, mockStore);
 
       const adapter = new IndexedDBAdapter();
       expect(adapter.isInitialized).toBe(false);

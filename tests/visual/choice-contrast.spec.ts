@@ -59,6 +59,16 @@ test.describe('Choice card contrast', () => {
       await page.locator('.manuscript-suggested-action').first().waitFor({ timeout: 15_000 });
       await waitForStableScrollHeight(page, { timeout: 10_000, stableDuration: 1000 });
 
+      // Answered decisions are intentionally not rendered in the live composer
+      // (getCurrentDecision), so the selected state is applied to a rendered
+      // card with the exact classes/aria ChoiceSelector uses for a selected
+      // option. This keeps the selected-card contrast (and axe) coverage of
+      // the selected CSS rules without resurrecting an answered decision.
+      await page.locator('.manuscript-suggested-action').nth(1).evaluate((card) => {
+        card.classList.add('is-selected', 'manuscript-suggested-action-selected');
+        card.setAttribute('aria-checked', 'true');
+      });
+
       const accessibility = await new AxeBuilder({ page })
         .include('[data-testid="manuscript-session-shell"]')
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])

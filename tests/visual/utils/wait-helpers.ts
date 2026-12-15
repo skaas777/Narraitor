@@ -150,11 +150,26 @@ export async function waitForImagesLoadedIn(
   timeout: number = 30000
 ): Promise<void> {
   try {
-    await page.evaluate((sel) => {
+    // Promote lazy images and then actively decode them. Setting loading=eager
+    // only asks the browser to start the fetch; on CI the slow part is Next's
+    // on-demand image optimisation answering the first request, so a passive
+    // `complete && naturalWidth > 0` poll can sit out the whole budget and then
+    // let the capture run with placeholder boxes. `decode()` awaits the actual
+    // pixels for each image, which turns a best-effort poll into a real wait.
+    await page.evaluate(async (sel) => {
       const root = document.querySelector(sel);
-      root?.querySelectorAll('img').forEach((img) => {
+      if (!root) return;
+      const images = Array.from(root.querySelectorAll('img'));
+      images.forEach((img) => {
         if (img.loading === 'lazy') img.loading = 'eager';
       });
+      await Promise.all(
+        images.map((img) =>
+          img.decode
+            ? img.decode().catch(() => undefined)
+            : Promise.resolve()
+        )
+      );
     }, selector);
     // Require naturalWidth > 0, not just `complete`: a next/image banner served
     // through on-demand optimization can be slow to first-paint on CI, and

@@ -19,7 +19,7 @@ test.describe('Worlds Generate Modal - Visual', () => {
     await page.goto('/worlds');
     await waitForContentStable(page);
     await hideDynamicContent(page);
-    await page.getByRole('button', { name: 'Generate World' }).click();
+    await page.getByRole('button', { name: '生成世界', exact: true }).click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog).toHaveScreenshot('worlds-generate-modal-default.png');
@@ -29,8 +29,8 @@ test.describe('Worlds Generate Modal - Visual', () => {
     await page.goto('/worlds');
     await waitForContentStable(page);
     await hideDynamicContent(page);
-    await page.getByRole('button', { name: 'Generate World' }).click();
-    const inspiredOption = page.locator('label', { hasText: 'Inspired By' }).first();
+    await page.getByRole('button', { name: '生成世界', exact: true }).click();
+    const inspiredOption = page.locator('label', { hasText: '灵感来源' }).first();
     await inspiredOption.click();
     await waitForContentStable(page);
     const dialog = page.getByRole('dialog');
@@ -41,8 +41,8 @@ test.describe('Worlds Generate Modal - Visual', () => {
     await page.goto('/worlds');
     await waitForContentStable(page);
     await hideDynamicContent(page);
-    await page.getByRole('button', { name: 'Generate World' }).click();
-    const setWithinOption = page.locator('label', { hasText: 'Set Within' }).first();
+    await page.getByRole('button', { name: '生成世界', exact: true }).click();
+    const setWithinOption = page.locator('label', { hasText: '衍生世界' }).first();
     await setWithinOption.click();
     await waitForContentStable(page);
     const dialog = page.getByRole('dialog');

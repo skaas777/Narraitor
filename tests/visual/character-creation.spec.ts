@@ -82,21 +82,21 @@ async function runCharacterCreationSequence(
   await test.step('Step 1: Basic Info', async () => {
     // The create page now lands directly on the wizard's Basic Info step —
     // QuickStart and the template-selection step were removed for 1.0 (#1455).
-    await waitForNavigationHeading(page, 'Basic Information', { timeout: 10000, exact: true });
+    await waitForNavigationHeading(page, '基本信息', { timeout: 10000, exact: true });
     await captureFullStep(page, `${prefix}step1-basic-info.png`);
   });
 
   await test.step('Step 2: Attributes', async () => {
     // Fill name if input exists, then go Next
-    const nameInput = page.locator('input[placeholder*="Enter character name"]');
+    const nameInput = page.locator('#character-name');
     if (await nameInput.count() > 0) {
       await nameInput.fill('Test Character');
       await expect(nameInput).toHaveValue('Test Character', { timeout: 2000 });
     }
-    const nextBtn1 = page.locator('button:has-text("Next")');
+    const nextBtn1 = page.locator('button:has-text("下一步")');
     if (await nextBtn1.count() > 0) {
       await nextBtn1.click();
-      await waitForNavigationHeading(page, 'Allocate Attribute Points', { timeout: 5000, exact: true });
+      await waitForNavigationHeading(page, '分配属性点', { timeout: 5000, exact: true });
     }
 
     await captureFullStep(page, `${prefix}step2-attributes.png`);
@@ -122,7 +122,7 @@ async function runCharacterCreationSequence(
 
       const totalPoints = (() => {
         const text = document.querySelector('.component-attributes-step')?.textContent || '';
-        const match = text.match(/Total:\s*(\d+)/);
+        const match = text.match(/总计[：:]\s*(\d+)/);
         return match ? Number(match[1]) : 0;
       })();
 
@@ -140,23 +140,23 @@ async function runCharacterCreationSequence(
     });
     await waitForContentStable(page);
 
-    const attributeRemaining = page.locator('.component-attributes-step').getByText(/Remaining:/);
-    await expect(attributeRemaining).toContainText('Remaining: 0', { timeout: 10000 });
+    const attributeRemaining = page.locator('.component-attributes-step').getByText(/剩余：/);
+    await expect(attributeRemaining).toContainText(/剩余：\s*0/, { timeout: 10000 });
 
-    const proceedToSkillsBtn = page.locator('button:has-text("Next")');
+    const proceedToSkillsBtn = page.locator('button:has-text("下一步")');
     if (await proceedToSkillsBtn.count() > 0) {
       await expect(proceedToSkillsBtn).toBeEnabled({ timeout: 10000 });
       await proceedToSkillsBtn.click();
-      await waitForNavigationHeading(page, 'Allocate Skill Points', { timeout: 10000, exact: true });
+      await waitForNavigationHeading(page, '分配技能点', { timeout: 10000, exact: true });
     }
   });
 
   await test.step('Step 3: Skills', async () => {
     await page.locator('.component-skills-step').waitFor({ state: 'visible', timeout: 15000 });
-    await expect(page.getByRole('heading', { name: 'Allocate Skill Points' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '分配技能点' })).toBeVisible();
 
     // Select the first two skills to enable point allocation
-    const skillToggles = page.locator('button:has-text("Excluded"), button:has-text("Not Selected")');
+    const skillToggles = page.locator('button:has-text("未选择")');
     let togglesClicked = 0;
     while (togglesClicked < 2) {
       const availableToggle = skillToggles.first();
@@ -192,22 +192,22 @@ async function runCharacterCreationSequence(
     }
     await waitForContentStable(page);
 
-    const remainingBadge = page.locator('.component-skills-step').getByText(/Remaining:/);
-    await expect(remainingBadge).toContainText('Remaining: 0', { timeout: 10000 });
-    await expect(page.getByText(/^Allocated Points:/).first()).toBeVisible();
+    const remainingBadge = page.locator('.component-skills-step').getByText(/剩余：/);
+    await expect(remainingBadge).toContainText(/剩余：\s*0/, { timeout: 10000 });
+    await expect(page.getByText(/^已用：/).first()).toBeVisible();
 
     await captureFullStep(page, `${prefix}step3-skills.png`);
 
-    const proceedToBackgroundBtn = page.locator('button:has-text("Next")');
+    const proceedToBackgroundBtn = page.locator('button:has-text("下一步")');
     if (await proceedToBackgroundBtn.count() > 0) {
       await expect(proceedToBackgroundBtn).toBeEnabled();
       await proceedToBackgroundBtn.click();
-      await waitForNavigationHeading(page, 'Character Background', { timeout: 5000, exact: true });
+      await waitForNavigationHeading(page, '角色背景', { timeout: 5000, exact: true });
     }
   });
 
   await test.step('Step 4: Background', async () => {
-    await expect(page.getByRole('heading', { name: 'Character Background' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '角色背景' })).toBeVisible();
 
     await page.locator('#character-history').fill(
       'Raised amidst neon spires, your character escaped corporate oversight and now hacks for the underground movement.'
@@ -220,16 +220,16 @@ async function runCharacterCreationSequence(
 
     await captureFullStep(page, `${prefix}step4-background.png`);
 
-    const proceedToPortraitBtn = page.locator('button:has-text("Next")');
+    const proceedToPortraitBtn = page.locator('button:has-text("下一步")');
     if (await proceedToPortraitBtn.count() > 0) {
       await expect(proceedToPortraitBtn).toBeEnabled();
       await proceedToPortraitBtn.click();
-      await waitForNavigationHeading(page, 'Character Portrait', { timeout: 5000, exact: true });
+      await waitForNavigationHeading(page, '角色肖像', { timeout: 5000, exact: true });
     }
   });
 
   await test.step('Step 5: Portrait', async () => {
-    await expect(page.getByRole('heading', { name: 'Character Portrait' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '角色肖像' })).toBeVisible();
 
     await captureFullStep(page, `${prefix}step5-portrait.png`);
   });

@@ -4,6 +4,8 @@
 
 jest.mock('@/utils/rateLimiter', () => ({
   globalRateLimiter: {
+    // apiHelpers reads the production limit into the X-RateLimit-Limit header.
+    maxRequests: 1000,
     checkLimit: jest.fn(() => ({
       allowed: true,
       remaining: 50,

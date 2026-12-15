@@ -93,7 +93,7 @@ test.describe('Mobile Action Row Layout', () => {
         { timeout: 15000 }
       );
 
-      await expect(page.getByRole('button', { name: 'Play in World' })).toBeVisible();
+      await expect(page.getByRole('button', { name: '在世界中游玩' })).toBeVisible();
 
       await expectNoHorizontalOverflow(page, theme, viewport.width);
     });
@@ -123,7 +123,7 @@ test.describe('App-Shell Header Mobile Collapse', () => {
 
   const expectHeaderCollapsed = async (page: Page) => {
     // Hamburger owns navigation; the desktop nav row is hidden via CSS.
-    await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
+    await expect(page.getByRole('button', { name: '打开菜单' })).toBeVisible();
     await expect(page.locator('.header-nav-desktop-links')).toBeHidden();
     const headerOverflows = await page.evaluate(() => {
       const h = document.querySelector('.header-nav');

@@ -68,7 +68,7 @@ const advanceTo = async (
 ): Promise<void> => {
   await page
     .locator('.component-wizard-container')
-    .getByRole('button', { name: 'Next' })
+    .getByRole('button', { name: '下一步' })
     .click();
   // Generation blocks the transition behind a processing overlay; it has to be
   // gone before the destination is real rather than mid-mount.
@@ -155,7 +155,7 @@ async function runWorldCreationSequence(
   });
 
   await test.step('Step 2: Description', async () => {
-    await page.locator('[data-testid="world-genre-select"]').selectOption('Fantasy');
+    await page.locator('[data-testid="world-genre-select"]').selectOption('fantasy');
     await dismissTutorialOverlay();
     await advanceTo(page, STEP_ROOTS.description);
     await captureWizardStep(page, `${prefix}step2-description.png`);
@@ -174,8 +174,8 @@ async function runWorldCreationSequence(
   await test.step('Step 4: Skills Review', async () => {
     // Add a minimal custom attribute to satisfy requirement and advance
     await page.locator('[data-testid="add-custom-attribute-button"]').click();
-    await page.getByRole('textbox', { name: 'Attribute Name *' }).fill('Test Attribute');
-    await page.getByRole('button', { name: 'Create Attribute' }).click();
+    await page.locator('#attribute-name').fill('Test Attribute');
+    await page.getByRole('button', { name: '创建属性' }).click();
     await expect(page.getByText('Test Attribute').first()).toBeVisible();
     await dismissTutorialOverlay();
     await advanceTo(page, STEP_ROOTS.skills);
@@ -184,16 +184,14 @@ async function runWorldCreationSequence(
 
   await test.step('Step 5: Finalize', async () => {
     // Add a minimal custom skill and advance
-    await page.locator('button:has-text("Add Custom Skill")').click();
-    await page.getByRole('textbox', { name: /skill name/i }).first().fill('Test Skill');
-    await page
-      .locator('textarea[placeholder*="Describe what this skill represents"]')
-      .fill('A test skill for visual regression testing.');
+    await page.locator('[data-testid="add-custom-skill-button"]').click();
+    await page.locator('#skill-name').fill('Test Skill');
+    await page.locator('#skill-description').fill('A test skill for visual regression testing.');
     // The SkillEditor lists one checkbox per world attribute (ids start with
     // "attribute-"). Checking the first satisfies the "at least one attribute"
     // rule the editor requires before "Create Skill" enables.
     await page.locator('input[id^="attribute-"]').first().check();
-    await page.getByRole('button', { name: /create skill/i }).click();
+    await page.getByRole('button', { name: '创建技能' }).click();
     await expect(page.getByText('Test Skill').first()).toBeVisible();
     await dismissTutorialOverlay();
     await advanceTo(page, STEP_ROOTS.finalize);

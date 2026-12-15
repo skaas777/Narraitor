@@ -31,15 +31,15 @@ test('World creation tour: Review Attributes (tour steps 11-14)', async ({ page 
   await page.waitForTimeout(600);
   await stopTour(page);
 
-  await page.locator('[data-tutorial="genre-picker"]').selectOption('Cyberpunk');
+  await page.locator('[data-tutorial="genre-picker"]').selectOption('cyberpunk');
   await page.locator('[data-tutorial="world-name"]').fill('Test World');
-  await page.locator('.component-wizard-container').getByRole('button', { name: 'Next' }).click();
+  await page.locator('.component-wizard-container').getByRole('button', { name: '下一步' }).click();
   await waitForContentStable(page);
 
   await page.locator('[data-tutorial="world-description"]').fill('A neon-lit cyberpunk world where megacorporations rule the streets and hackers fight for survival in the digital shadows. The air is thick with smog and the glow of holographic advertisements.');
   
   // Wait for the Next button to be enabled (description length >= 50)
-  const nextButton = page.locator('.component-wizard-container').getByRole('button', { name: 'Next' });
+  const nextButton = page.locator('.component-wizard-container').getByRole('button', { name: '下一步' });
   await expect(nextButton).toBeEnabled({ timeout: 15000 });
   await nextButton.click();
   
@@ -54,6 +54,6 @@ test('World creation tour: Review Attributes (tour steps 11-14)', async ({ page 
     await waitForTooltip(page);
     await hideTourOverlay(page);
     const clip = await getVisibleTutorialClip(page);
-    await expect(page).toHaveScreenshot(`tutorial-world-creation-attributes-${zeroPad(stepIndex)}.png`, { clip });
+    await expect.soft(page).toHaveScreenshot(`tutorial-world-creation-attributes-${zeroPad(stepIndex)}.png`, { clip });
   }
 });
